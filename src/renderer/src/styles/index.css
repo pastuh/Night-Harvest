@@ -1,0 +1,7 @@
+/* The one CSS entry. The layer order is declared first in index.html:
+ * tokens, legacy, components, utilities. Both legacy stylesheets are wrapped in @layer legacy, in this order.
+ * tokens.css (@layer tokens) comes first, components.css (@layer components) last. */
+@import './tokens.css';
+@import '../styles.css';
+@import './ui-overhaul.css';
+@import './components.css';

@@ -1,0 +1,1071 @@
+/* Primitives of components/ui. Tokens only (no colour, z-index or !important
+ * literal); this layer comes after legacy, so these rules win over legacy element rules (e.g. `button`). */
+@layer components {
+  /* ---- Toaster (one polite live region, above every modal, below the context menu) ---- */
+  .ui-toaster {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: var(--z-toast);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+    width: min(420px, calc(100vw - 32px));
+    pointer-events: none;
+  }
+
+  /* Above the fixed global status bar (about 34px) when it is shown. */
+  body:has(.app.has-global-status) .ui-toaster {
+    bottom: 52px;
+  }
+
+  .ui-toast {
+    pointer-events: auto;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 10px 10px 12px;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: var(--radius);
+    background: var(--bg-elevated);
+    color: var(--text);
+    font-size: var(--fs-md);
+    line-height: 1.4;
+    box-shadow: 0 8px 24px color-mix(in srgb, var(--bg) 70%, transparent);
+  }
+
+  .ui-toast-error {
+    border-left-color: var(--error);
+  }
+
+  .ui-toast-success {
+    border-left-color: var(--success);
+  }
+
+  .ui-toast-icon {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: var(--rad-round);
+    background: var(--accent);
+    color: var(--accent-contrast);
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .ui-toast-error .ui-toast-icon {
+    background: var(--error);
+    color: var(--bg);
+  }
+
+  .ui-toast-success .ui-toast-icon {
+    background: var(--success);
+    color: var(--bg);
+  }
+
+  .ui-toast-message {
+    flex: 1;
+    min-width: 0;
+    padding-top: 1px;
+    overflow-wrap: anywhere;
+  }
+
+  /* The one action of a toast (e.g. Undo). */
+  .ui-toast-action {
+    flex: none;
+    height: var(--ctl-sm);
+    margin: -3px 0;
+    padding: 0 10px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface2);
+    color: var(--text);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .ui-toast-action:hover {
+    border-color: var(--accent);
+  }
+
+  .ui-toast-close {
+    flex: none;
+    width: var(--ctl-sm);
+    height: var(--ctl-sm);
+    margin: -3px -2px -3px 0;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--muted);
+    font-size: var(--fs-lg);
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .ui-toast-close:hover {
+    border-color: var(--border);
+    background: var(--surface2);
+    color: var(--text);
+  }
+
+  /* ---- EmptyState ---- */
+  .ui-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 40px 16px;
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    color: var(--muted);
+    text-align: center;
+  }
+
+  .ui-empty-state-text {
+    max-width: 560px;
+    margin: 0;
+    font-size: var(--fs-md);
+    line-height: 1.5;
+  }
+
+  .ui-empty-state-action {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  /* ---- Spinner ---- */
+  .ui-spinner-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    font-size: var(--fs-sm);
+  }
+
+  .ui-spinner {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    box-sizing: border-box;
+    border: 2px solid var(--border);
+    border-top-color: var(--accent);
+    border-radius: var(--rad-round);
+    animation: ui-spin 0.8s linear infinite;
+  }
+
+  /* ---- CardGridSkeleton (the grid itself is .gallery-grid) ---- */
+  .ui-skeleton-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-bottom: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-top-width: 3px;
+    border-radius: var(--radius);
+    background: var(--surface2);
+  }
+
+  .ui-skeleton-thumb {
+    aspect-ratio: 3 / 4;
+    background: var(--surface);
+    animation: ui-skeleton-pulse 1.4s ease-in-out infinite;
+  }
+
+  .ui-skeleton-line {
+    height: 10px;
+    margin: 0 10px;
+    border-radius: var(--rad-sm);
+    background: var(--surface);
+    animation: ui-skeleton-pulse 1.4s ease-in-out infinite;
+  }
+
+  .ui-skeleton-line-short {
+    width: 55%;
+  }
+
+  @keyframes ui-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes ui-skeleton-pulse {
+    50% {
+      opacity: 0.55;
+    }
+  }
+
+  /* ---- Focus ring: one keyboard focus look for buttons, links, selects, checkboxes / radios and custom
+   * tabbable elements. Text inputs and textareas keep their own focus style. This layer comes after legacy, so
+   * the ring wins over legacy `outline: none` (also the light / aroma `input:focus` rules that hid the checkbox focus)
+   * and per-component outlines; :where() keeps the selector at zero specificity. ---- */
+  :where(button, a, select, input[type="checkbox"], input[type="radio"], [tabindex]:not([tabindex="-1"])):focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  /* Menu items fill the menu's width: their ring stays inside the menu. */
+  .context-menu [role="menuitem"]:focus-visible {
+    outline-offset: -2px;
+  }
+
+  /* The Library thumbnail's ring stays inside the card (its legacy offset). */
+  .gallery-thumb-wrap.gallery-thumb-wrap-open-details:focus-visible {
+    outline-offset: -2px;
+  }
+
+  /* The model detail title takes the focus when the page opens: a focus target with
+   * tabindex -1, not a control, so no ring (also not the browser's own focus-visible outline). */
+  .model-detail-page-toolbar-title h2:focus {
+    outline: none;
+  }
+
+  /* ---- Text-field focus border: the page search fields and the Tag Folders
+   * priority field. Their legacy `:focus` border lost to `input:not([type='checkbox']):not([type='radio'])` (0,2,1)
+   * and never showed; here, after legacy, it wins in every theme. Each keeps the value its legacy rule had; the
+   * legacy `outline: none` stays (text fields get no ring). ---- */
+  :where(.browse-results-search, .tags-priority-input):focus {
+    border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+  }
+
+  :where(.tags-priority-input):focus {
+    border-color: var(--accent);
+  }
+
+  /* ---- One look for the list pages' toolbar search field. PageToolbar writes
+   * `browse-results-search` on every page; the other list pages add `library-model-search`, and the legacy Library
+   * title-row rule for that pair gave them a 8rem minimum against Browse's 12rem (font, height, padding, border were
+   * already the same). ---- */
+  :where(.browse-results-title-row) > .browse-results-search {
+    min-width: 12rem;
+  }
+
+  /* ---- The sort label in the toolbar's controls box has the legacy global `label` margin-bottom (4px), so on the
+   * pages with a sort the controls box (and the toolbar's first row) would stand 4px taller than the search field
+   * and taller than on Incomplete (no sort). The box centres its controls; the label needs no margin. ---- */
+  :where(.browse-results-controls-box) > .browse-results-sort {
+    margin-bottom: 0;
+  }
+
+  /* ---- Tag Folders' toolbar is the list pages' (PageToolbar). Its tag search is the pages' search field
+   * inside the tag autocomplete (the field's parent is the autocomplete, not the row), so the row takes the pages' grid
+   * by that wrapper: search | folder filter (a second search field, outside the boxed controls so it keeps the field's
+   * height) | the save status (muted text), the filters row below. The field fills its autocomplete (the pages' field
+   * rules size it as a row item: a flex basis and a maximum width). ---- */
+  .browse-results-title-row:has(> .tag-library-search) {
+    display: grid;
+    grid-template-columns: minmax(12rem, 1fr) minmax(10rem, 14rem) auto;
+    grid-template-areas: 'search folder status' 'filters filters filters';
+    gap: 8px 12px;
+  }
+
+  :where(.tag-library-search, .tag-library-folder-filter) .tag-autocomplete-field > input.browse-results-search {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: none;
+  }
+
+  .browse-results-title-row > .tags-save-status {
+    grid-area: status;
+    align-self: center;
+  }
+
+  .browse-results-title-row > .tag-library-search {
+    grid-area: search;
+    min-width: 12rem;
+  }
+
+  .browse-results-title-row > .tag-library-folder-filter {
+    grid-area: folder;
+    min-width: 0;
+  }
+
+  :where(.browse-results-title-row) > .tags-save-status,
+  :where(.browse-results-filters-row) > .tags-mass-off-note {
+    font-size: var(--fs-xs);
+    white-space: nowrap;
+  }
+
+  :where(.browse-results-filters-row) > .tags-mass-off-note {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  @media (max-width: 760px) {
+    .browse-results-title-row:has(> .tag-library-search) {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: 'search' 'folder' 'status' 'filters';
+    }
+  }
+
+  /* ---- A search field holding text stands out (an active filter): accent border and an
+   * accent-tinted background. Every field has a placeholder, so :placeholder-shown means empty. ---- */
+  :where(
+      input.browse-results-search,
+      input.sidebar-tag-search,
+      .tag-library-search input,
+      input.activity-search-input,
+      input.settings-filter-input
+    ):not(:placeholder-shown) {
+    border-color: var(--accent);
+    background-color: color-mix(in srgb, var(--accent) 12%, var(--bg-elevated));
+  }
+
+  /* ---- A search field holding text shows its clear "X" all the time, not only under the pointer (Chromium's
+   * own style shows it only on :focus / :hover). The pointer over it is the hand, like any other clickable control
+   * (Chromium's own style keeps the arrow). ---- */
+  input[type='search']:enabled:read-write:not(:placeholder-shown)::-webkit-search-cancel-button {
+    opacity: 1;
+    pointer-events: auto;
+    cursor: pointer;
+  }
+
+  /* ---- A Browse id the Civitai API does not answer (the API hides some models whose page exists) says so and
+   * offers "Open #id on Civitai". Over the field's end the status would cover its clear "X" (a fixed padding never
+   * fits every language), so it takes its own grid column beside the field, and the field keeps its own padding.
+   * The controls box has `min-width: 0` (legacy), so its column is sized to its content here and a narrow window
+   * wraps the status text instead of sliding the controls over it. ---- */
+  .browse-results-title-row:has(> input[type='search']):has(> .browse-id-lookup-status) {
+    grid-template-columns: minmax(12rem, 1fr) auto max-content;
+    grid-template-areas: 'search status controls' 'filters filters filters';
+  }
+
+  .browse-results-title-row > .browse-id-lookup-status {
+    grid-area: status;
+    justify-self: start;
+    margin-right: 0;
+    pointer-events: auto;
+  }
+
+  .browse-results-title-row:has(> .browse-id-lookup-status) > input[type='search'] {
+    padding-right: var(--space-sm);
+  }
+
+  @media (max-width: 760px) {
+    .browse-results-title-row:has(> input[type='search']):has(> .browse-id-lookup-status) {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: 'search' 'status' 'controls' 'filters';
+    }
+  }
+
+  .browse-id-lookup-status.is-miss {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+  }
+
+  .browse-id-lookup-open {
+    pointer-events: auto;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--accent);
+    font: inherit;
+    text-decoration: underline;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  /* ---- First-run dialog: a modal-card with three choice groups and one button. ---- */
+  .first-run-intro {
+    margin: 0 0 var(--space-md);
+  }
+
+  .first-run-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs) var(--space-lg);
+    margin: 0 0 var(--space-md);
+    padding: 0;
+    border: 0;
+  }
+
+  .first-run-group legend {
+    margin: 0 0 var(--space-xs);
+    padding: 0;
+    font-weight: 600;
+  }
+
+  /* Not the legacy form label (`label`: block, muted, small, upper case): the options read as plain text in one line. */
+  .first-run-option {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    margin: 0;
+    color: var(--text);
+    font-size: var(--fs-md);
+    text-transform: none;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .first-run-hint {
+    flex-basis: 100%;
+    margin: 0;
+    font-size: var(--fs-sm);
+  }
+
+  /* ---- Shortcut sheet: a modal-card listing the shortcut table, keys left, action right. ---- */
+  .shortcut-sheet {
+    width: min(640px, 100%);
+  }
+
+  .shortcut-sheet-group h4 {
+    margin: var(--space-md) 0 var(--space-xs);
+  }
+
+  .shortcut-sheet-list {
+    margin: 0;
+  }
+
+  .shortcut-sheet-row {
+    display: grid;
+    grid-template-columns: minmax(9rem, 2fr) 5fr;
+    gap: var(--space-xs) var(--space-md);
+    padding: var(--space-xs) 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .shortcut-sheet-row dt,
+  .shortcut-sheet-row dd {
+    margin: 0;
+  }
+
+  .shortcut-sheet-row kbd {
+    display: inline-block;
+    min-width: 1.5em;
+    padding: 0 var(--space-xs);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg-elevated);
+    color: var(--text);
+    font: inherit;
+    font-size: var(--fs-sm);
+    text-align: center;
+  }
+
+  .shortcut-sheet-note {
+    margin: var(--space-md) 0 0;
+    font-size: var(--fs-sm);
+  }
+
+  /* ---- Help Keyboard section, About and the third-party licences dialog; new elements only. ---- */
+  .help-shortcut-group + .help-shortcut-group {
+    margin-top: var(--space-md);
+  }
+
+  .help-shortcut-group h4 {
+    margin: 0 0 var(--space-sm);
+    font-size: var(--fs-md);
+  }
+
+  .help-shortcuts kbd {
+    display: inline-block;
+    min-width: 1.5em;
+    padding: 0 var(--space-xs);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg-elevated);
+    color: var(--text);
+    font: inherit;
+    font-size: var(--fs-sm);
+    text-align: center;
+  }
+
+  .help-shortcut-note {
+    margin: var(--space-md) 0 0;
+    font-size: var(--fs-sm);
+  }
+
+  .help-about a {
+    overflow-wrap: anywhere;
+  }
+
+  .third-party-dialog {
+    width: min(760px, 100%);
+  }
+
+  .third-party-list {
+    margin: var(--space-sm) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .third-party-entry + .third-party-entry {
+    border-top: 1px solid var(--border);
+  }
+
+  .third-party-entry summary {
+    padding: var(--space-xs) 0;
+    cursor: pointer;
+  }
+
+  .third-party-text {
+    max-height: 16rem;
+    margin: 0 0 var(--space-sm);
+    overflow: auto;
+    font-size: var(--fs-sm);
+    white-space: pre-wrap;
+  }
+
+  /* ---- Scrollbars. The main scroller keeps its gutter: without it a page a few px taller than the scroller
+   * (Updates with two cards) flips: the scrollbar narrows the 1fr columns, the thumbnails (width-bound) get
+   * shorter, the overflow is gone, the scrollbar goes, and any hover re-layout starts it again (cards change size).
+   * Not under a full-page overlay (model detail, Tag Folders over a list): there main is overflow: hidden and the
+   * overlay scrolls itself, so a reserved gutter would only be an empty strip beside the overlay's own scrollbar.
+   * The colours come from the theme on <html>; scrollbar-color is inherited, so every scroller follows it. ---- */
+  html {
+    scrollbar-color: color-mix(in srgb, var(--muted) 85%, transparent) transparent;
+  }
+
+  .content:not(.content-with-overlay) {
+    scrollbar-gutter: stable;
+  }
+
+  /* ---- The quick-start banner is one sentence and a × that hides it for good (quickStartHidden). ---- */
+  .get-started-banner-quick {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+
+  .get-started-banner-text {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .get-started-banner-close {
+    flex: none;
+    padding: 0 var(--space-xs);
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--muted);
+    font-size: var(--fs-lg);
+    line-height: 1.2;
+  }
+
+  .get-started-banner-close:hover {
+    color: var(--text);
+  }
+
+  /* ---- Settings labels are var(--muted) too, so a muted hint under one is a step dimmer (>= 3.3:1 on the
+   * section in all five themes). Settings only; this layer beats legacy, so the warn / error notes and the result /
+   * status lines (an outcome the user waits for, not a hint) are left out by name. ---- */
+  .settings-panel .settings-field-note.muted:not(.settings-field-warn, .settings-api-key-warn, .settings-note-result,
+      .settings-slug-sync-result, .settings-api-key-test, [role='status']),
+  .settings-panel .settings-section-note.muted {
+    color: color-mix(in srgb, var(--muted) 85%, var(--surface));
+  }
+
+  /* ---- A Settings explanation sits behind a small "?" next to its label or section title; shown, it
+   * reads in its own colour (an accent tint of the text, not the .muted grey; >= 4.5:1 in all five themes). ---- */
+  .settings-label-line {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    min-width: 0;
+  }
+
+  .settings-explain-toggle {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--rad-round);
+    background: var(--surface2);
+    color: var(--muted);
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .settings-explain-toggle:hover,
+  .settings-explain-toggle[aria-expanded='true'] {
+    border-color: var(--accent);
+    color: var(--text);
+  }
+
+  /* By the section title, not at the far end of the heading bar. */
+  .settings-section .settings-section-head > h3:has(+ .settings-explain-toggle) {
+    flex: 0 1 auto;
+  }
+
+  .settings-section-head > .settings-explain-toggle {
+    margin-right: auto;
+  }
+
+  .settings-explain-toggle:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: 1px;
+  }
+
+  .settings-panel .settings-explain {
+    color: color-mix(in srgb, var(--accent) 30%, color-mix(in srgb, var(--text) 50%, var(--muted)));
+  }
+
+  .settings-panel .settings-explain[hidden] {
+    display: none;
+  }
+
+  /* ---- Tag folders: a click on a tag name or on the "—" of an unassigned tag opens the folder field. A tag of a
+   * custom-path rule (edited in the Custom section) is plain text. ---- */
+  .tags-name-edit-btn.tags-name-text {
+    cursor: default;
+  }
+
+  .tags-folder-assign-btn {
+    padding: 0;
+    margin: 0;
+    border: none;
+    background: transparent;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  /* Colour only; an underline under "—" reads as a second dash. */
+  .tags-folder-assign-btn:hover:not(:disabled) {
+    color: var(--accent);
+  }
+
+  .tags-folder-assign-btn:disabled {
+    cursor: default;
+  }
+
+  /* The row's one × (hide the tag) sits at the row end, after the → Library filter. */
+  .tags-col-actions .tags-hide-tag-btn {
+    margin-left: 2px;
+  }
+
+  /* A hidden tag listed by Settings "Show hidden tags" (assign a folder to unhide it): a greyer
+   * background, not opacity - opacity makes the folder list see-through and let the hidden rows below cover it. */
+  .tags-table tr.tags-row-concealed > td {
+    background: color-mix(in srgb, var(--text) 10%, var(--surface));
+  }
+
+  /* The status-bar Back is not positioned over the status dot and text: in the flex row it
+   * takes its own place between the dot and the text (GlobalStatusBar order), the bar's gap
+   * separates them. */
+  .global-status-bar .global-status-back {
+    position: static;
+    transform: none;
+  }
+
+  /* The status bar is fixed over every tab, so a backdrop blur would be recomputed under each frame of
+   * the dot; it has a solid chrome background. The dot animates only opacity / transform (a drop-shadow filter
+   * would repaint every frame); its glow is the static legacy one. "Found" (also shown while items only
+   * wait in the queue) does not loop. :where() keeps the specificity at 0, so html.reduce-motion / html.app-hidden
+   * below win; the layer already beats the legacy rules. */
+  :where(.global-status-bar) {
+    background: var(--chrome-bg);
+    backdrop-filter: none;
+  }
+
+  :where(.global-status-pulse.is-active) {
+    animation: ui-status-active 1.1s ease-in-out infinite;
+  }
+
+  :where(.global-status-pulse.is-found) {
+    animation: none;
+  }
+
+  @keyframes ui-status-active {
+    0%,
+    100% {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    50% {
+      opacity: 0.7;
+      transform: translateY(1px) scale(1.12);
+    }
+  }
+
+  /* ---- Micro-motion: buttons, selects, tag chips and model cards ease between rest, hover,
+   * press and state looks over --motion-base (press and menus: --motion-fast). This layer beats every legacy
+   * declaration, so the rules never set a colour of their own: a hovered / pressed button re-points --surface2 (the
+   * default, small and ghost buttons lift; primary and danger keep their colours; toggles that mix --surface2 shift a
+   * little), a hovered tag chip and select re-point --surface (and the select --border). The transition lists are the
+   * legacy ones they replace plus background / border colour, nothing wider: no box-shadow on controls (the Aroma focus
+   * halo stays instant), no opacity on cards or chips (selection, mark-seen and crawl state changes on many cards stay
+   * instant). :where() keeps specificity 0, so html.reduce-motion / html.app-hidden (below) and the
+   * prefers-reduced-motion block still finish every transition at once. ---- */
+  :where(button),
+  :where(.btn),
+  :where(select) {
+    transition-property: background-color, border-color, color;
+    transition-duration: var(--motion-base);
+    transition-timing-function: var(--motion-ease);
+  }
+
+  /* The floating buttons fade (and Scroll to top slides) in. */
+  :where(.scroll-to-top) {
+    transition-property: background-color, border-color, color, opacity, transform;
+  }
+
+  :where(.mark-seen-fab),
+  :where(.active-queue-strip-float-btn) {
+    transition-property: background-color, border-color, color, opacity;
+  }
+
+  /* Menu items answer at the legacy pace (120 ms). */
+  :where(.context-menu button),
+  :where(.tag-autocomplete-list button),
+  :where(.picker-dropdown li button) {
+    transition-duration: var(--motion-fast);
+  }
+
+  /* Soft-disabled buttons (aria-disabled, .is-disabled) do not react either. */
+  :where(button:hover:not(:disabled, [aria-disabled='true'], .is-disabled)) {
+    --surface2: var(--hover-surface2);
+  }
+
+  :where(button.tag-chip:hover:not(:disabled, [aria-disabled='true'], .is-disabled)) {
+    --surface: var(--hover-surface);
+  }
+
+  /* Press = a stronger lift, no scale: a transform appearing on press made Chromium lay the button out again, and a
+   * smaller hit box turned an edge press on an in-card button into a card click. */
+  :where(button:active:not(:disabled, [aria-disabled='true'], .is-disabled)) {
+    --surface2: var(--press-surface2);
+    transition-duration: var(--motion-fast);
+  }
+
+  /* Most themes frame a select with --border; Aroma frames it with an inset shadow and fills it from --surface. */
+  :where(select:hover:not(:disabled)) {
+    --border: var(--hover-border);
+    --surface: var(--hover-surface);
+  }
+
+  /* Model cards: the legacy top accent and background plus the hover frame sides. The left side stays instant (the
+   * selection mark: select all / none flips it on every card), and so does opacity (crawl state), except the two
+   * legacy fades; candy keeps its lift (box-shadow, transform). */
+  :where(.gallery-card) {
+    transition-property: border-top-color, border-right-color, border-bottom-color, background-color;
+    transition-duration: var(--motion-base);
+    transition-timing-function: var(--motion-ease);
+  }
+
+  :where(.theme-candy .gallery-card) {
+    transition-property: border-top-color, border-right-color, border-bottom-color, background-color, box-shadow, transform;
+  }
+
+  /* Queue strip cards ease their state stripe (left). */
+  :where(.active-queue-rich-card) {
+    transition-property: border-top-color, border-right-color, border-bottom-color, border-left-color, background-color;
+  }
+
+  :where(.search-browse-layout .gallery-card.browse-card-settled-dim),
+  :where(.gallery-card.pending-card-temporary:hover) {
+    transition-property: border-top-color, border-right-color, border-bottom-color, background-color, opacity;
+  }
+
+  /* A card that answers a click (Browse queue / checking cards, Library cards, clickable Updates / Missing cards)
+   * frames itself in --hover-border under the pointer; the top keeps its state accent. A static Library card, an
+   * owned Browse card and a queue strip card do not. A selected card keeps its left accent under the pointer (legacy
+   * hover reset it to --border). */
+  :where(.gallery-card.clickable:hover, .gallery-card.library-card:not(.library-card-static):hover, .gallery-card.status-model-card-clickable:hover) {
+    border-right-color: var(--hover-border);
+    border-bottom-color: var(--hover-border);
+    border-left-color: var(--hover-border);
+  }
+
+  :where(.gallery-card.selected.library-card:not(.library-card-static):hover, .gallery-card.selected.clickable:hover) {
+    border-left-color: var(--accent);
+  }
+
+  /* ---- Reduced motion: the one block. Animations and transitions finish at once (end state and the
+   * animationend / transitionend events stay), smooth scrolling is off. Its !important declarations are the only ones
+   * outside legacy; legacy has none on these properties. ---- */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-delay: 0s !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      transition-delay: 0s !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  /* Main reports a hidden or minimized window (window:visibility); every animation pauses until it is
+   * shown again. backgroundThrottling stays off (downloads and the crawl rely on it), so this is the page's own stop.
+   * Crawl-driven class changes on a hidden window do not start transitions either (they finish at once). */
+  html.app-hidden *,
+  html.app-hidden *::before,
+  html.app-hidden *::after {
+    animation-play-state: paused;
+    transition-duration: 0.01ms;
+  }
+
+  /* An animation out of view is not composited, so it ticks on the main thread and keeps Blink drawing frames.
+   * A shimmer scrolled out of the viewport (data-offscreen, utils/offscreen-pause.ts) stops until it is seen again; an
+   * off-screen progress bar changes without a transition. */
+  .preview-thumb-shimmer[data-offscreen]::after {
+    animation-play-state: paused;
+  }
+
+  .browse-download-progress-bar-wrap[data-offscreen] > .browse-download-progress-seg {
+    transition: none;
+  }
+
+  /* Hidden pages: the looping card animations by name (a `*` rule would re-match every grid descendant on each tab
+   * switch or detail open); IntersectionObserver still counts a visibility: hidden bar as on screen. */
+  .tab-keepalive-offscreen .preview-thumb-shimmer::after,
+  .tab-keepalive-offscreen .ui-skeleton-thumb,
+  .tab-keepalive-offscreen .ui-skeleton-line,
+  .content-detail-open > .tab-panel-under-overlay .preview-thumb-shimmer::after,
+  .content-detail-open > .tab-panel-under-overlay .ui-skeleton-thumb,
+  .content-detail-open > .tab-panel-under-overlay .ui-skeleton-line {
+    animation-play-state: paused;
+  }
+
+  .tab-keepalive-offscreen .browse-download-progress-seg,
+  .content-detail-open > .tab-panel-under-overlay .browse-download-progress-seg {
+    transition: none;
+  }
+
+  /* Library sits in one page panel like Missing's (.panel surface, border, padding) holding the toolbar,
+   * the A–Z row, the cards and the sidebar; the cards area draws no second surface. The empty status line (an
+   * aria-live region that stays mounted) takes no height, so the cards start under the A–Z row. */
+  .library-page-panel {
+    margin-bottom: 0;
+  }
+
+  /* The cards and sidebar start under the A–Z row by the row's own 8px margin, like Early access's cards under
+   * its toolbar; no head margin and no layout gap on top of it. */
+  .library-page-panel.gallery-layout {
+    gap: 0;
+  }
+
+  .library-page-panel > .library-panel-head {
+    margin-bottom: 0;
+  }
+
+  /* The A–Z row and, in its free right-hand space, the selection hint and the status line (one line,
+   * ellipsised, full text in the title); neither takes layout height, so ticking a card or a message moves nothing. */
+  .library-letter-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    margin-bottom: 8px;
+  }
+
+  .library-panel-head .library-letter-bar > .library-letter-row {
+    flex: 0 1 auto;
+    min-width: 0;
+    margin-bottom: 0;
+  }
+
+  .library-letter-status {
+    flex: 1 1 12rem;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    overflow: hidden;
+  }
+
+  .library-letter-status > .gallery-selection-hint,
+  .library-letter-status > .gallery-status-msg {
+    flex: 0 1 auto;
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Early access cards drop their two sentence lines. The clock / Buzz thumb badge keeps the reason as
+   * its hover tooltip (with pointer-events: none no tooltip could show). The locked sentence has no icon
+   * (the badge already says it); it stays visually hidden in the live status line and on the buttons' descriptions. */
+  .status-gallery-card .gallery-thumb-wrap .model-badge.badge-ea-access {
+    pointer-events: auto;
+    cursor: help;
+  }
+
+  /* The reason for screen readers only (the thumb with its badge is aria-hidden); the locked sentence likewise.
+   * Likewise the Updates Always update icon's text. */
+  .deferred-reason-sr,
+  .buzz-access-sr,
+  .pending-always-update-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  /* The live status line stays mounted (aria-live); while empty or holding only the hidden locked sentence it takes no
+   * room in the column (no gap). */
+  .buzz-access-line:empty,
+  .buzz-access-line--sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .buzz-access-actions .btn-sm {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    box-sizing: border-box;
+    min-height: 28px;
+    padding: 3px 6px;
+  }
+
+  .buzz-access-btn-icon {
+    display: block;
+    flex-shrink: 0;
+  }
+
+  /* On a card, `Buy` (short card label) and `I have access` share one row, each on one line
+   * (measured: the pair needs a 152-158 px card in en / pl / lt; default 160 px). Both start at their min-content
+   * (flex-basis 0) and grow up to their own width, so the row breaks only when even the longest words do not fit
+   * (stacked on a 96 px card), where a label wraps inside its button instead of being clipped. The row stretches
+   * both buttons to one height. */
+  .buzz-access--card[data-buzz-state='locked'] .buzz-access-actions {
+    gap: 4px;
+  }
+
+  .buzz-access--card[data-buzz-state='locked'] .buzz-access-actions .btn-sm {
+    flex: 1 1 0;
+    max-width: max-content;
+    white-space: normal;
+    line-height: 1.15;
+    text-align: center;
+  }
+
+  /* `I have access` beside a primary `Buy on Civitai`: a border and no fill; the key takes the accent colour. */
+  .buzz-access-actions .btn-sm.buzz-access-secondary {
+    background: transparent;
+    border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+    color: var(--text);
+  }
+
+  .buzz-access-actions .btn-sm.buzz-access-secondary .buzz-access-btn-icon {
+    color: var(--accent);
+  }
+
+  .buzz-access-actions .btn-sm.buzz-access-secondary:hover:not([aria-disabled='true']) {
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    border-color: var(--accent);
+  }
+
+  /* Updates → Always update shows one card per model (the card grid); its offers and their state. */
+  .pending-always-update-offers {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-top: 2px;
+    font-size: var(--fs-2xs);
+    overflow-wrap: anywhere;
+  }
+
+  /* Updates → Always update keeps the status line's room while it is empty (Turn off does not move the cards).
+   * One line only (a long model name is cut with an ellipsis; the full text is the title), so its height
+   * never changes. */
+  .status-inline-msg.status-inline-msg-reserved {
+    min-height: 1lh;
+    height: 1lh;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* The Always update mark of an Updates card is an icon on the preview, in the place and
+   * size of the Early access clock / Buzz badge (bottom-left; the right stays free for the play-video cue).
+   * The Library card likewise (in place of an "Up" text badge). */
+  .library-card .gallery-thumb-wrap .model-badge.pending-always-update-badge,
+  .status-gallery-card .gallery-thumb-wrap .model-badge.pending-always-update-badge {
+    top: auto;
+    bottom: 6px;
+    left: 6px;
+    right: auto;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent);
+    border-radius: var(--rad-xs);
+    background: color-mix(in srgb, var(--accent) 45%, color-mix(in srgb, var(--bg) 70%, transparent));
+    color: color-mix(in srgb, var(--accent) 25%, var(--text));
+    box-shadow: 0 1px 2px color-mix(in srgb, var(--bg) 40%, transparent);
+    /* The hint shows on hover (as the Early access badge). */
+    pointer-events: auto;
+    cursor: help;
+  }
+
+  /* A queued / downloading card has the status foot in that corner — the icon sits above its text. */
+  .status-gallery-card .gallery-thumb-wrap:has(.card-status-foot) .model-badge.pending-always-update-badge {
+    bottom: 20px;
+    z-index: 3;
+  }
+
+  .library-card .gallery-thumb-wrap .model-badge.pending-always-update-badge .badge-ea-svg,
+  .status-gallery-card .gallery-thumb-wrap .model-badge.pending-always-update-badge .badge-ea-svg {
+    display: block;
+    flex-shrink: 0;
+  }
+
+  /* The Library pair card's Pair badge shares that corner: it moves right of the icon. */
+  .library-card .quality-tier-pair-thumb-wrap:has(.pending-always-update-badge) .quality-tier-pair-badge {
+    left: 28px;
+  }
+
+  /* The header Harvest spinner is red while the boot lists (Library, Updates) load; Harvest waits. */
+  .crawl-status-loading .crawl-status-spinner {
+    border-top-color: var(--c-danger);
+    border-right-color: color-mix(in srgb, var(--c-danger) 35%, transparent);
+  }
+
+  /* Settings "Reduce animations" (and the optimization slider at 60 or higher) sets html.reduce-motion:
+   * the rules of the reduced-motion block above, plus no backdrop blur. Without !important: the components layer wins
+   * over legacy, and (0,1,1) wins over the components rules (the status dot rules use :where()). */
+  html.reduce-motion *,
+  html.reduce-motion *::before,
+  html.reduce-motion *::after {
+    animation-duration: 0.01ms;
+    animation-delay: 0s;
+    animation-iteration-count: 1;
+    transition-duration: 0.01ms;
+    transition-delay: 0s;
+    scroll-behavior: auto;
+    backdrop-filter: none;
+  }
+}

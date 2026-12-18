@@ -1,0 +1,342 @@
+/* The design tokens, in @layer tokens (below legacy). Every custom property of :root / .theme-* lives here, in
+ * cascade order (ui-overhaul :root, then the theme blocks in their order). The theme classes sit on <html> (shared/appearance.ts)
+ * and on .app (App.tsx). Normal declarations of those rules (color-scheme, font-*) stay in legacy.
+ *
+ * z-index scale: token, value, the rules that use it (each replaced a literal of the same value; two names may
+ * share a value). Literals < 100 stay local stacking; a literal >= 100 belongs in this scale.
+ *   --z-dropdown        1000  .tag-autocomplete-list (ui-overhaul)
+ *   --z-status          9000  .app-background-status; .global-status-bar (ui-overhaul)
+ *   --z-fab             9100  .scroll-to-top; .mark-seen-fab
+ *   --z-tooltip        10000  .field-hint-tooltip (ui-overhaul)
+ *   --z-overlay        10000  .app-busy-overlay
+ *   --z-modal          11000  .modal-overlay
+ *   --z-modal-nested   12000  .tags-reconcile-assign-modal-layer; .fast-tag-confirm-layer and its .modal-overlay; .preview-modal-backdrop
+ *   --z-toast          13000  .ui-toaster (components.css): above every modal, below the context menu
+ *   --z-menu-backdrop  99999  .context-menu-backdrop
+ *   --z-menu          100000  .context-menu
+ *   --z-menu-top      100001  .context-menu-assign-folder .tag-autocomplete-list
+ *
+ * Scales and semantic colours (theme-independent): each value is the literal it replaced in the legacy files,
+ * so a swap keeps every pixel. Giving the colours theme values would be a visible change. The theme-dependent
+ * --radius (6px; 10px candy/aroma) and --radius-sm (4px; 8px candy/aroma) stay as they are; --rad-* is the fixed scale.
+ *   --c-state-owned   #3d8f6a  model-detail owned row and badge
+ *   --c-state-queued  #fff     in-queue accent, queued and downloading (the `in-queue` class covers both):
+ *                     .gallery-card.in-queue, .gallery-card.status-downloading, .badge-queued, .active-queue-card.queued
+ *   --c-danger        #e55     danger buttons and menu items (direct uses); the load-more error reads it through
+ *                     var(--danger, …), and --danger is defined nowhere, so it shows there too
+ *   --c-ea            #5eb8d4  Early access badges, rows and cards (direct uses only)
+ *   --c-warn          #e6a817  unused; not "the warning colour".
+ *   --warn, --error and --browse-cat-awaiting are read without fallbacks (each is a literal in
+ *   every theme). Theme --warn is the attention colour, not only warnings: stalled, planned queue card, active content
+ *   filter, active hide-tag button.
+ *   --focus-ring      2px solid accent 55%; declared in every block that declares --accent (:root and the four
+ *                     theme blocks), so it resolves with the theme accent of the element;
+ *                     used by the focus-ring rule in components.css
+ *   --hover-surface2 / --press-surface2 / --hover-border / --hover-surface: --surface2 lifted 7% / 13% towards
+ *                     --text, --border 55% towards the accent (Aroma 35%: a borderless theme), --surface lifted 7%;
+ *                     declared with --focus-ring for the
+ *                     same reason; the micro-motion rules in components.css re-point --surface2 / --border /
+ *                     --surface on a hovered / pressed control
+ *   --fs-2xs 10px  --fs-xs 11px  --fs-sm 12px  --fs-md 13px  --fs-lg 14px   font-size
+ *   --ctl-sm 26px  --ctl-md 32px                                           control height / min / max (and the
+ *                                                                          width of square buttons sized by them)
+ *   --rad-2xs 2px  --rad-xs 3px  --rad-sm 4px  --rad-md 6px  --rad-lg 8px  --rad-xl 10px
+ *   --rad-pill 999px  --rad-round 50%                                      border radius
+ */
+@layer tokens {
+/* ── Theme tokens — Night Harvest (logo: #020d18 / #ffca24 / #f1f1f1) ── */
+:root {
+  --bg: #020d18;
+  --bg-elevated: #041525;
+  --header-bg: #020d18;
+  --surface: #071e32;
+  --surface2: #0c2a42;
+  --border: #153b5c;
+  --text: #f1f1f1;
+  --muted: #8fa8be;
+  --accent: #ffca24;
+  --accent-hover: #ffd84d;
+  --accent-contrast: #020d18;
+  --accent-muted: color-mix(in srgb, var(--accent) 18%, transparent);
+  --focus-ring: 2px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  --hover-surface2: color-mix(in srgb, var(--text) 7%, var(--surface2));
+  --press-surface2: color-mix(in srgb, var(--text) 13%, var(--surface2));
+  --hover-border: color-mix(in srgb, var(--accent) 55%, var(--border));
+  --hover-surface: color-mix(in srgb, var(--text) 7%, var(--surface));
+  --success: #4ade80;
+  --warn: #ffca24;
+  --error: #f87171;
+  /* Browse catalog — navy + gold palette */
+  --browse-cat-loaded: #6b8499;
+  --browse-cat-owned: #4ecb7a;
+  --browse-cat-new: #5ec8e8;
+  --browse-cat-awaiting: #ffca24;
+  --browse-cat-awaiting-confirm: #7c6cf0;
+  --browse-cat-blocked: #c4a0f0;
+  --browse-cat-banned: #f08088;
+  --strip-interrupted: #e879a8;
+  /* Queued / downloading strip + card top accent */
+  --strip-queued: #ffffff;
+  --radius: 6px;
+  --radius-sm: 4px;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --btn-h: 32px;
+  --input-h: 32px;
+  --card-accent: var(--border);
+  --card-accent-new: var(--browse-cat-new);
+  /* Top chrome (header + tabs) — fixed dark brand bar in all themes */
+  --chrome-bg: #020d18;
+  --chrome-text: #f1f1f1;
+  --chrome-muted: #9eb4c8;
+  --chrome-border: #1a4264;
+  --chrome-surface: #0c2a42;
+  --chrome-surface-hover: #123552;
+  /* In-panel section headers — slightly darker than surface for grouping */
+  --section-head-bg: #041424;
+  --section-head-border: #0f2d48;
+  --panel-pad: 16px;
+  /* Card title strip (model name) + softer version strip (never stronger than title) */
+  --gallery-card-title-bg: rgba(0, 0, 0, 0.52);
+  --gallery-card-title-fg: rgba(255, 255, 255, 0.94);
+  --gallery-card-version-bg: color-mix(in srgb, #000 28%, var(--surface2));
+  --gallery-card-version-fg: color-mix(in srgb, #fff 78%, transparent);
+  --gallery-card-version-muted: color-mix(in srgb, #fff 52%, transparent);
+}
+
+/* Motion (theme-independent): hover / state 160 ms, press 120 ms, one ease-out curve. */
+:root {
+  --motion-fast: 120ms;
+  --motion-base: 160ms;
+  --motion-ease: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* z-index scale (theme-independent) */
+:root {
+  --z-dropdown: 1000;
+  --z-status: 9000;
+  --z-fab: 9100;
+  --z-tooltip: 10000;
+  --z-overlay: 10000;
+  --z-modal: 11000;
+  --z-modal-nested: 12000;
+  --z-toast: 13000;
+  --z-menu-backdrop: 99999;
+  --z-menu: 100000;
+  --z-menu-top: 100001;
+}
+
+/* Semantic colours and scales (theme-independent) */
+:root {
+  --c-state-owned: #3d8f6a;
+  --c-state-queued: #fff;
+  --c-danger: #e55;
+  --c-ea: #5eb8d4;
+  --c-warn: #e6a817;
+  --fs-2xs: 10px;
+  --fs-xs: 11px;
+  --fs-sm: 12px;
+  --fs-md: 13px;
+  --fs-lg: 14px;
+  --ctl-sm: 26px;
+  --ctl-md: 32px;
+  --rad-2xs: 2px;
+  --rad-xs: 3px;
+  --rad-sm: 4px;
+  --rad-md: 6px;
+  --rad-lg: 8px;
+  --rad-xl: 10px;
+  --rad-pill: 999px;
+  --rad-round: 50%;
+}
+
+.theme-light {
+  --bg: #d4dde8;
+  --bg-elevated: #dce5ee;
+  --header-bg: var(--chrome-bg);
+  --surface: #e4ebf2;
+  --surface2: #d8e2ec;
+  --border: #b4c3d4;
+  --text: #102033;
+  --muted: #4a6278;
+  --accent: #c99600;
+  --accent-hover: #dbaa12;
+  --accent-contrast: #020d18;
+  --accent-muted: color-mix(in srgb, var(--accent) 20%, transparent);
+  --focus-ring: 2px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  --hover-surface2: color-mix(in srgb, var(--text) 7%, var(--surface2));
+  --press-surface2: color-mix(in srgb, var(--text) 13%, var(--surface2));
+  --hover-border: color-mix(in srgb, var(--accent) 55%, var(--border));
+  --hover-surface: color-mix(in srgb, var(--text) 7%, var(--surface));
+  --success: #2f9e52;
+  --warn: #c99600;
+  --error: #dc4f58;
+  --browse-cat-loaded: #64748b;
+  --browse-cat-owned: #2f9e52;
+  --browse-cat-new: #0e7490;
+  --browse-cat-awaiting: #c99600;
+  --browse-cat-awaiting-confirm: #6d5bd0;
+  --browse-cat-blocked: #7c3aed;
+  --browse-cat-banned: #c73e48;
+  --strip-interrupted: #db7093;
+  --strip-queued: #334155;
+  --section-head-bg: #b8c6d6;
+  --section-head-border: #a3b3c6;
+  --gallery-card-version-bg: color-mix(in srgb, #000 18%, var(--surface2));
+  --gallery-card-version-fg: color-mix(in srgb, var(--text) 72%, #fff 28%);
+  --gallery-card-version-muted: color-mix(in srgb, var(--muted) 70%, var(--text) 30%);
+}
+
+.theme-gothic {
+  --bg: #08080a;
+  --bg-elevated: #0e0e11;
+  --header-bg: #08080a;
+  --surface: #141418;
+  --surface2: #1c1c22;
+  --border: #34343c;
+  --text: #d8d8dc;
+  --muted: #787880;
+  --accent: #8b2942;
+  --accent-hover: #a83252;
+  --accent-contrast: #f0e8ea;
+  --accent-muted: color-mix(in srgb, var(--accent) 22%, transparent);
+  --focus-ring: 2px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  --hover-surface2: color-mix(in srgb, var(--text) 7%, var(--surface2));
+  --press-surface2: color-mix(in srgb, var(--text) 13%, var(--surface2));
+  --hover-border: color-mix(in srgb, var(--accent) 55%, var(--border));
+  --hover-surface: color-mix(in srgb, var(--text) 7%, var(--surface));
+  --success: #5a9468;
+  --warn: #a67c52;
+  --error: #d64550;
+  --browse-cat-loaded: #ffffff;
+  --browse-cat-owned: #5a9468;
+  /* Keep New clearly cyan, apart from the gray queued accents */
+  --browse-cat-new: #6eb8d4;
+  --browse-cat-awaiting: #a67c52;
+  --browse-cat-awaiting-confirm: #8b7cc8;
+  --browse-cat-blocked: #8b6b9a;
+  --browse-cat-banned: #c45a62;
+  --strip-interrupted: #b86b82;
+  /* Queued / in-queue card edge — pure black (not slate gray; New is cyan) */
+  --strip-queued: #000000;
+  --chrome-bg: #08080a;
+  --chrome-text: #d0d0d4;
+  --chrome-muted: #707078;
+  --chrome-border: #2e2e34;
+  --chrome-surface: #16161a;
+  --chrome-surface-hover: #202026;
+  --section-head-bg: #101014;
+  --section-head-border: #282830;
+  --gallery-card-version-bg: color-mix(in srgb, #000 22%, var(--surface2));
+  --gallery-card-version-fg: color-mix(in srgb, var(--gallery-card-title-fg) 70%, transparent);
+  --gallery-card-version-muted: color-mix(in srgb, var(--gallery-card-title-fg) 45%, transparent);
+}
+
+.theme-candy {
+  /* warmer “paper” matte background */
+  --bg: #e9e0d2;
+  --bg-elevated: #f6f0e6;
+  --header-bg: var(--chrome-bg);
+  --surface: #fffaf4;
+  --surface2: #f7f0e6;
+  --border: #d8cfc2;
+  --text: #2b2b33;
+  --muted: #6b6b78;
+  /* Mint accent + candy highlights */
+  --accent: #2dd4bf;
+  --accent-hover: #14b8a6;
+  --accent-contrast: #0b2b25;
+  --accent-muted: color-mix(in srgb, var(--accent) 18%, transparent);
+  --focus-ring: 2px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  --hover-surface2: color-mix(in srgb, var(--text) 7%, var(--surface2));
+  --press-surface2: color-mix(in srgb, var(--text) 13%, var(--surface2));
+  --hover-border: color-mix(in srgb, var(--accent) 55%, var(--border));
+  --hover-surface: color-mix(in srgb, var(--text) 7%, var(--surface));
+  --success: #86efac;
+  --warn: #c4b5fd;
+  --error: #fb7185;
+  --browse-cat-loaded: #a8a29e;
+  --browse-cat-owned: #86efac;
+  --browse-cat-new: #c4b5fd;
+  --browse-cat-awaiting: #fbcfe8;
+  --browse-cat-awaiting-confirm: #a78bfa;
+  --browse-cat-blocked: #99f6e4;
+  --browse-cat-banned: #fb7185;
+  --strip-interrupted: #f472b6;
+  --strip-queued: #a8a29e;
+  /* Softer chrome for flat matte look */
+  --chrome-bg: #fff3f6;
+  --chrome-text: #2b2b33;
+  --chrome-muted: #6b6b78;
+  --chrome-border: #ead3dc;
+  --chrome-surface: #fffaf4;
+  --chrome-surface-hover: #ffedf3;
+  --section-head-bg: #fff1f7;
+  --section-head-border: #efd6e0;
+  --radius: 10px;
+  --radius-sm: 8px;
+  --gallery-card-version-bg: color-mix(in srgb, #000 14%, var(--surface2));
+  --gallery-card-version-fg: color-mix(in srgb, var(--text) 70%, #fff 30%);
+  --gallery-card-version-muted: color-mix(in srgb, var(--muted) 75%, var(--text) 25%);
+}
+
+.theme-aroma {
+  /* Night cafe base */
+  --bg: #2a2f3c;
+  --bg-elevated: #303547;
+  --header-bg: var(--chrome-bg);
+  --surface: #2f3545;
+  --surface2: #343a4e;
+  /* Reduce borders: keep subtle depth without hard lines */
+  --border: color-mix(in srgb, var(--bg) 55%, transparent);
+  --text: #f3f3f6;
+  --muted: #b2b7c8;
+
+  /* Feminine accents */
+  --accent: #ff2d8f; /* deep pink */
+  --accent-hover: #ff6bb2;
+  --accent-contrast: #12040c;
+  --accent-muted: color-mix(in srgb, var(--accent) 18%, transparent);
+  --focus-ring: 2px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  --hover-surface2: color-mix(in srgb, var(--text) 7%, var(--surface2));
+  --press-surface2: color-mix(in srgb, var(--text) 13%, var(--surface2));
+  --hover-border: color-mix(in srgb, var(--accent) 35%, var(--border));
+  --hover-surface: color-mix(in srgb, var(--text) 7%, var(--surface));
+  --success: #00d7ff; /* bright cyan */
+  --warn: #ff6a1a; /* dark orange */
+  --error: #ff4d6d;
+
+  /* Browse palette kept coherent */
+  --browse-cat-loaded: #9aa3ba;
+  --browse-cat-owned: #00d7ff;
+  /* New=green, Awaiting=amber, Banned=forbidden red; Updates and Blocked differ. */
+  --browse-cat-new: #2fa856;
+  --browse-cat-awaiting: #ffc24d;
+  /* Cool indigo — Updates (confirm) */
+  --browse-cat-awaiting-confirm: #6f78f5;
+  /* Soft rose-magenta — Blocked / skip-tag (not violet, not accent pink, not banned red) */
+  --browse-cat-blocked: #e07aad;
+  --browse-cat-banned: #ff3b3b;
+  --strip-interrupted: #ff6bb2;
+  --strip-queued: #c8cdd8;
+  --card-queue-border: #ffffff;
+
+  /* Gradient-y chrome */
+  --chrome-bg: #252a36;
+  --chrome-text: #f3f3f6;
+  --chrome-muted: #b2b7c8;
+  --chrome-border: color-mix(in srgb, var(--chrome-bg) 55%, transparent);
+  --chrome-surface: #2f3545;
+  --chrome-surface-hover: #3a4156;
+  --section-head-bg: #272c3a;
+  --section-head-border: color-mix(in srgb, var(--section-head-bg) 45%, transparent);
+  --radius: 10px;
+  --radius-sm: 8px;
+  /* Softer than title bar — tint toward surface, dimmer type */
+  --gallery-card-version-bg: color-mix(in srgb, #000 16%, var(--surface2));
+  --gallery-card-version-fg: color-mix(in srgb, var(--gallery-card-title-fg) 72%, transparent);
+  --gallery-card-version-muted: color-mix(in srgb, var(--gallery-card-title-fg) 48%, transparent);
+}
+}

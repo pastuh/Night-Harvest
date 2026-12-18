@@ -1,0 +1,36 @@
+{
+  "name": "night-harvest",
+  "productName": "Night Harvest",
+  "version": "0.2.0",
+  "description": "Night Harvest — a desktop app that browses and downloads models from Civitai into a local library",
+  "main": "./out/main/index.js",
+  "scripts": {
+    "setup": "npm ci --ignore-scripts && node node_modules/esbuild/install.js && npm run postinstall",
+    "postinstall": "install-electron",
+    "app": "node scripts/run-app.cjs",
+    "build": "electron-vite build",
+    "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json",
+    "lint": "eslint src/renderer"
+  },
+  "dependencies": {
+    "better-sqlite3": "^13.2.0",
+    "electron-store": "^8.2.0"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.12",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@typescript-eslint/parser": "^8.74.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "dompurify": "^3.5.0",
+    "electron": "^45.7.0",
+    "electron-vite": "^2.3.0",
+    "esbuild": "^0.21.5",
+    "eslint": "^10.16.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "typescript": "^5.7.3",
+    "vite": "^5.4.11"
+  }
+}
