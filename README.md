@@ -1,4 +1,8 @@
-# Night Harvest
+<p align="center">
+  <img src="resources/night-harvest-128.png" width="96" height="96" alt="Night Harvest icon">
+</p>
+
+<h1 align="center">Night Harvest</h1>
 
 A Windows desktop app that works with Civitai. It browses the Civitai catalog by your
 own rules and downloads the models you want into a tidy local library, ready for

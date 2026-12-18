@@ -1,7 +1,7 @@
 {
   "name": "night-harvest",
   "productName": "Night Harvest",
-  "version": "0.2.0",
+  "version": "1.0.0",
   "description": "Night Harvest — a desktop app that browses and downloads models from Civitai into a local library",
   "main": "./out/main/index.js",
   "scripts": {
